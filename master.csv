@@ -1,0 +1,46 @@
+Malcode,FieldName,ResourceName,ResourceType,SourceMalcode,SourceFieldName,SourceResourceName,SourceResourceType,TransformationRule
+HR_TEAM,id,employees,Database,HR_TEAM,EmpID,EmployeeData.csv,File,Direct Copy
+HR_TEAM,first_name,employees,Database,HR_TEAM,FirstName,EmployeeData.csv,File,Direct Copy
+HR_TEAM,last_name,employees,Database,HR_TEAM,LastName,EmployeeData.csv,File,Direct Copy
+HR_TEAM,date_of_birth,employees,Database,HR_TEAM,DOB,EmployeeData.csv,File,Direct Copy
+HR_TEAM,department_id,employees,Database,HR_TEAM,DeptID,EmployeeData.csv,File,Direct Copy
+HR_TEAM,start_date,employees,Database,HR_TEAM,StartDate,EmployeeData.csv,File,Direct Copy
+HR_TEAM,email_address,employees,Database,HR_TEAM,Email,EmployeeData.csv,File,Direct Copy
+HR_TEAM,phone_number,employees,Database,HR_TEAM,Phone,EmployeeData.csv,File,Direct Copy
+HR_TEAM,home_address,employees,Database,HR_TEAM,Address,EmployeeData.csv,File,Direct Copy
+HR_TEAM,created_date,employees,Database,,,,,System Generated Date
+FIN_TEAM,emp_id,compensation,Database,FIN_TEAM,EmployeeID,CompensationData.csv,File,Direct Copy
+FIN_TEAM,annual_salary,compensation,Database,FIN_TEAM,AnnualSalary,CompensationData.csv,File,Direct Copy
+FIN_TEAM,bonus,compensation,Database,FIN_TEAM,Bonus,CompensationData.csv,File,Direct Copy
+FIN_TEAM,currency,compensation,Database,FIN_TEAM,Currency,CompensationData.csv,File,Direct Copy
+FIN_TEAM,load_date,compensation,Database,,,,,Current Timestamp
+API_TEAM,employeeId,EmployeeService,API,HR_TEAM,id,employees,Database,Direct Copy
+API_TEAM,fullName,EmployeeService,API,HR_TEAM,first_name,employees,Database,Concatenate
+API_TEAM,fullName,EmployeeService,API,HR_TEAM,last_name,employees,Database,Concatenate
+API_TEAM,birthDate,EmployeeService,API,HR_TEAM,date_of_birth,employees,Database,Direct Copy
+API_TEAM,departmentCode,EmployeeService,API,HR_TEAM,department_id,employees,Database,Direct Copy
+API_TEAM,joinedDate,EmployeeService,API,HR_TEAM,start_date,employees,Database,Direct Copy
+API_TEAM,contactEmail,EmployeeService,API,HR_TEAM,email_address,employees,Database,Direct Copy
+API_TEAM,contactPhone,EmployeeService,API,HR_TEAM,phone_number,employees,Database,Direct Copy
+API_TEAM,totalCompensation,EmployeeService,API,FIN_TEAM,annual_salary,compensation,Database,Addition
+API_TEAM,totalCompensation,EmployeeService,API,FIN_TEAM,bonus,compensation,Database,Addition
+API_TEAM,salaryCurrency,EmployeeService,API,FIN_TEAM,currency,compensation,Database,Direct Copy
+API_TEAM,fetchTimestamp,EmployeeService,API,,,,,System Timestamp
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,employeeId,EmployeeService,API,"{
+  ""action"": ""Aggregate"",
+  ""fields"": [""employeeId"", ""fullName""],
+  ""note"": ""Ensure ID is primary key limit 1""
+}"
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,fullName,EmployeeService,API,"{
+  ""action"": ""Aggregate"",
+  ""fields"": [""employeeId"", ""fullName""],
+  ""note"": ""Ensure ID is primary key limit 2""
+}"
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,birthDate,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,departmentCode,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,joinedDate,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,contactEmail,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,contactPhone,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,totalCompensation,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,salaryCurrency,EmployeeService,API,Aggregate
+DASH_TEAM,ComprehensiveEmployeeData,DashboardAPI,API,API_TEAM,fetchTimestamp,EmployeeService,API,Aggregate

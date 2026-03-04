@@ -1,0 +1,8 @@
+Owner,Type,Container,ColumnName,SourceOwner,SourceType,SourceContainer,SourceColumnName
+MALCODE_ST,Derived,DimUser,EmailAddress,MALCODE_US,Database,Users,Email
+MALCODE_ST,Derived,DimUser,Id,MALCODE_US,Database,Users,UserId
+MALCODE_US,Database,Users,Email,MALCODE_REG,API,Registrations,UserEmail
+MALCODE_FS,Derived,FactSales,CustomerId,MALCODE_INV,File,Invoices.csv,UserId
+MALCODE_SUB,Derived,Subscribers,UserId,MALCODE_ST,Database,DimUser,Id
+MALCODE_SUB,Derived,Subscribers,ContactEmail,MALCODE_ST,Database,DimUser,EmailAddress
+MALCODE_SEND,Derived,SendList,Recipient,MALCODE_SUB,API,Subscribers,ContactEmail
